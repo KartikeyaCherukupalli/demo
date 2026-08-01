@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form id="updateform">
+   Name:
+   <input type="text" id="name" ><br><br>
+   Email:
+   <input type="email" id="email"><br><br>
+   Age:
+   <input type="number" id="age" > <br><br>
+   Salary:
+   <input type="number" id="salary" > <br> <br>
+   <button type="submit" >update Employee</button>
+</form>
+<script>
+    document.getElementById("updateForm").addEventListener("submit",addEmployee)
+    function updateEmployee(event){
+        event.preventDefault();
+        let id=document.getElementById("uid").value;
+        let employee={
+              name:document.getElementById("uname").value,
+              email:Document.getElementById("uemail").value,
+              age:document.getElementById("uage").value,
+              salary:document.getElementById("usalary").value
+        };
+    }
+    fetch("http://localhost:8081/employees/"+id,{
+        method:"PUT",
+        headers:{
+            "Content-Type":"application/json"
+        },
+        body:JSON.stringify(employee)
+    })
+    .then(response=>response.json())
+    .then(data=>{
+        alert("Employee updated Successfully");
+    })
+    .catch(error=>console.log(error));
+</script>
+</body>
+</html>
